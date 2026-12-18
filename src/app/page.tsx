@@ -8,39 +8,49 @@ import Image from "next/image";
 import { ParallaxBackground } from "@/components/ui/parallax-background";
 import ScrollToTop from "@/components/ui/scroll-to-top";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
+import Link from "next/link";
+import { galleryPreviewData } from "@/lib/gallery-data";
 
 // Lazy load heavy components
 const TestimonialsCard = lazy(() => import("@/components/ui/testimonials-card").then(mod => ({ default: mod.TestimonialsCard })));
 const ScrollingTestimonials = lazy(() => import("@/components/ui/scrolling-testimonials").then(mod => ({ default: mod.ScrollingTestimonials })));
-const GalleryWithTab = lazy(() => import("@/components/ui/gallery-with-tab").then(mod => ({ default: mod.GalleryWithTab })));
 const FacilitiesCarousel = lazy(() => import("@/components/FacilitiesCarousel"));
 
-// Auto-scrolling marquee images - Row 1 (first 10)
+// Auto-scrolling marquee images - Row 1
 const marqueeImagesRow1 = [
-  "/scrolling/MSP02217.JPG",
-  "/scrolling/MSP02224.JPG",
-  "/scrolling/MSP02298.JPG",
-  "/scrolling/MSP02363.JPG",
-  "/scrolling/MSP02400.JPG",
+  "/scrolling/MSP02962.JPG",
+  "/scrolling/MSP02645 (1).JPG",
+  "/scrolling/MSP02611.JPG",
   "/scrolling/MSP02421.JPG",
-  "/scrolling/MSP02461.JPG",
-  "/scrolling/MSP02476.JPG",
-  "/scrolling/MSP02526.JPG",
+  "/scrolling/MSP02865.JPG",
+  "/gallery/campus-life/MSP01276.webp",
+  "/scrolling/MSP02298.JPG",
+  "/gallery/campus-life/MSP01244.webp",
+  "/scrolling/MSP02805.JPG",
   "/scrolling/MSP02576.JPG",
+  "/gallery/sports/MSP01239.webp",
+  "/scrolling/MSP02224.JPG",
+  "/scrolling/MSP02461.JPG",
+  "/scrolling/MSP02217.JPG",
 ];
 
-// Auto-scrolling marquee images - Row 2 (last 10)
+// Auto-scrolling marquee images - Row 2
 const marqueeImagesRow2 = [
-  "/scrolling/MSP02611.JPG",
-  "/scrolling/MSP02631.JPG",
-  "/scrolling/MSP02645 (1).JPG",
-  "/scrolling/MSP02686.JPG",
-  "/scrolling/MSP02715.JPG",
+  "/gallery/campus-life/MSP01267.webp",
   "/scrolling/MSP02797.JPG",
-  "/scrolling/MSP02805.JPG",
-  "/scrolling/MSP02865.JPG",
-  "/scrolling/MSP02962.JPG",
+  "/scrolling/MSP02476.JPG",
   "/scrolling/MSP03077.JPG",
+  "/gallery/sports/MSP01262.webp",
+  "/gallery/sports/MSP01277.webp",
+  "/scrolling/MSP02363.JPG",
+  "/gallery/campus-life/MSP01231.webp",
+  "/gallery/campus-life/MSP01237.webp",
+  "/scrolling/MSP02715.JPG",
+  "/scrolling/MSP02526.JPG",
+  "/scrolling/MSP02631.JPG",
+  "/gallery/campus-life/MSP01252.webp",
+  "/scrolling/MSP02686.JPG",
+  "/scrolling/MSP02400.JPG",
 ];
 
 // Auto-scrolling Marquee Component - CSS-only animation (no JS per-frame loop)
@@ -66,8 +76,6 @@ const InfiniteMarquee = memo(function InfiniteMarquee({ images, direction = "lef
               fill
               className="object-cover"
               sizes="(max-width: 640px) 192px, (max-width: 1024px) 256px, 320px"
-              loading={index < 4 ? "eager" : "lazy"}
-              priority={index < 2}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
           </div>
@@ -354,9 +362,25 @@ export default function Home() {
     const video = videoRef.current;
     if (!video) return;
 
-    video.play().catch(() => {
-      // Ignore play errors (e.g., if autoplay is blocked)
-    });
+    let playbackTimer: number | undefined;
+    const startPlayback = () => {
+      playbackTimer = window.setTimeout(() => {
+        video.play().catch(() => {
+          // Ignore play errors (e.g., if autoplay is blocked)
+        });
+      }, 1000);
+    };
+
+    if (document.readyState === "complete") {
+      startPlayback();
+    } else {
+      window.addEventListener("load", startPlayback, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener("load", startPlayback);
+      if (playbackTimer !== undefined) window.clearTimeout(playbackTimer);
+    };
   }, []);
 
   return (
@@ -471,7 +495,7 @@ export default function Home() {
         bgColors={["#4a5d47", "#3e4e3b", "#5a6d57"]}
         angle={135}
         staggerOrder="center-out"
-        textFadeDelay={0.5}
+        textFadeDelay={0.25}
         textSize="clamp(32px, 10vw, 150px)"
         textColor="#e9e9e9"
         movementDirection="top-down"
@@ -496,13 +520,13 @@ export default function Home() {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="none"
             poster="/videos/hero-poster.jpg"
             title="Vagdevi Vidya Mandir campus and activities video — Best school in Visakhapatnam"
             className="absolute inset-0 w-full h-full object-cover"
           >
-            <source src="/videos/hero.webm" type="video/webm" />
             <source src="/videos/hero.mp4" type="video/mp4" />
+            <source src="/videos/hero.webm" type="video/webm" />
           </video>
         </ParallaxBackground>
         {/* Green Blur Overlay */}
@@ -1235,13 +1259,6 @@ export default function Home() {
           <AnimatedSection>
             {/* Header */}
             <motion.div variants={fadeInUp} className="text-center max-w-4xl mx-auto mb-14 sm:mb-18">
-              <span className="inline-flex items-center gap-2.5 px-5 py-2.5 bg-gradient-to-r from-[#3e4e3b]/10 via-[#3e4e3b]/5 to-[#3e4e3b]/10 backdrop-blur-sm rounded-full mb-6 border border-[#3e4e3b]/10">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3e4e3b] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#3e4e3b]" />
-                </span>
-                <span className="text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#3e4e3b]">Campus Life</span>
-              </span>
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#3e4e3b] leading-tight tracking-tight mb-6">
                 Our Gallery
               </h2>
@@ -1257,81 +1274,44 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* Gallery Tabs */}
+            {/* Gallery Preview Grid */}
             <motion.div variants={fadeInUp}>
-              <Suspense fallback={
-                <div className="w-full h-[500px] rounded-xl bg-[#3e4e3b]/5 animate-pulse flex items-center justify-center">
-                  <div className="text-[#3e4e3b]/40 text-sm">Loading gallery...</div>
-                </div>
-              }>
-                <GalleryWithTab
-                  data={[
-                    {
-                      label: "Dance",
-                      value: "dance",
-                      images: [
-                        { imageLink: "/gallery/dance/MSP02529.JPG", altText: "Dance performance by students at Vagdevi Vidya Mandir Visakhapatnam" },
-                        { imageLink: "/gallery/dance/MSP02534.JPG", altText: "Classical dance training at VVM school Vizag" },
-                        { imageLink: "/gallery/dance/MSP02537.JPG", altText: "Students performing dance at Vagdevi Vidya Mandir annual day" },
-                        { imageLink: "/gallery/dance/MSP02542.JPG", altText: "Dance program at VVM school Anandapuram" },
-                        { imageLink: "/gallery/dance/MSP02564.JPG", altText: "Cultural dance performance Vagdevi Vidya Mandir" },
-                        { imageLink: "/gallery/dance/MSP02826.JPG", altText: "Group dance performance at VVM Visakhapatnam" },
-                        { imageLink: "/gallery/dance/MSP02836.JPG", altText: "Dance class at Vagdevi Vidya Mandir school" },
-                        { imageLink: "/gallery/dance/MSP02842.JPG", altText: "Dance activity at VVM school campus" },
-                      ],
-                    },
-                    {
-                      label: "Karate & Boxing",
-                      value: "karate",
-                      images: [
-                        { imageLink: "/gallery/karate&Boxing/MSP02277.JPG", altText: "Karate training at Vagdevi Vidya Mandir school Visakhapatnam" },
-                        { imageLink: "/gallery/karate&Boxing/MSP02287.JPG", altText: "Boxing practice at VVM school Vizag" },
-                        { imageLink: "/gallery/karate&Boxing/MSP02300.JPG", altText: "Martial arts training at Vagdevi Vidya Mandir" },
-                        { imageLink: "/gallery/karate&Boxing/MSP02303.JPG", altText: "Karate class for students at VVM Anandapuram" },
-                        { imageLink: "/gallery/karate&Boxing/MSP02312.JPG", altText: "Self-defense training at Vagdevi school" },
-                        { imageLink: "/gallery/karate&Boxing/MSP02324.JPG", altText: "Boxing training at VVM school campus" },
-                        { imageLink: "/gallery/karate&Boxing/MSP02354.JPG", altText: "Karate demonstration at Vagdevi Vidya Mandir" },
-                        { imageLink: "/gallery/karate&Boxing/MSP02359.JPG", altText: "Martial arts program at VVM Visakhapatnam" },
-                        { imageLink: "/gallery/karate&Boxing/MSP02363.JPG", altText: "Students practicing karate at VVM school" },
-                        { imageLink: "/gallery/karate&Boxing/MSP02366.JPG", altText: "Karate and boxing facility at Vagdevi school Vizag" },
-                      ],
-                    },
-                    {
-                      label: "Skating",
-                      value: "skating",
-                      images: [
-                        { imageLink: "/gallery/skating/MSP02452.JPG", altText: "Roller skating at Vagdevi Vidya Mandir school Visakhapatnam" },
-                        { imageLink: "/gallery/skating/MSP02461.JPG", altText: "Skating training for students at VVM Vizag" },
-                        { imageLink: "/gallery/skating/MSP02479.JPG", altText: "Students learning skating at Vagdevi school" },
-                        { imageLink: "/gallery/skating/MSP02510.JPG", altText: "Skating facility at VVM school Anandapuram" },
-                        { imageLink: "/gallery/skating/MSP02515.JPG", altText: "Skating class at Vagdevi Vidya Mandir" },
-                        { imageLink: "/gallery/skating/MSP02522.JPG", altText: "School with skating facility in Visakhapatnam" },
-                        { imageLink: "/gallery/skating/MSP02796.JPG", altText: "Skating rink at VVM school campus" },
-                        { imageLink: "/gallery/skating/MSP02801.JPG", altText: "Students skating at VVM school Vizag" },
-                        { imageLink: "/gallery/skating/MSP02804.JPG", altText: "Skating activity at Vagdevi Vidya Mandir" },
-                        { imageLink: "/gallery/skating/MSP02805.JPG", altText: "Roller skating training at VVM" },
-                        { imageLink: "/gallery/skating/MSP02823.JPG", altText: "Skating program at Vagdevi school Visakhapatnam" },
-                      ],
-                    },
-                    {
-                      label: "Sports",
-                      value: "sports",
-                      images: [
-                        { imageLink: "/gallery/sports/MSP02383.JPG", altText: "Sports activities at Vagdevi Vidya Mandir Visakhapatnam" },
-                        { imageLink: "/gallery/sports/MSP02384.JPG", altText: "Athletics at VVM school campus" },
-                        { imageLink: "/gallery/sports/MSP02409.JPG", altText: "Outdoor sports at Vagdevi school Vizag" },
-                        { imageLink: "/gallery/sports/MSP02417.JPG", altText: "Sports ground at VVM Anandapuram" },
-                        { imageLink: "/gallery/sports/MSP02884.JPG", altText: "Students playing sports at Vagdevi Vidya Mandir" },
-                        { imageLink: "/gallery/sports/MSP02906.JPG", altText: "Sports day at VVM school Visakhapatnam" },
-                        { imageLink: "/gallery/sports/MSP02927.JPG", altText: "Physical education at Vagdevi school" },
-                        { imageLink: "/gallery/sports/MSP03067.JPG", altText: "Sports facility at VVM school" },
-                        { imageLink: "/gallery/sports/MSP03072.JPG", altText: "Playground activities at Vagdevi Vidya Mandir" },
-                      ],
-                    },
-                  ]}
-                />
-              </Suspense>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+                {galleryPreviewData.map((category) => {
+                  const image = category.images[0];
+                  if (!image) return null;
+
+                  return (
+                    <div
+                      key={category.value}
+                      className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#3e4e3b]/5 shadow-md transition-shadow duration-300 hover:shadow-xl sm:rounded-2xl"
+                    >
+                      <Image
+                        src={image.imageLink}
+                        alt={image.altText}
+                        fill
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
             </motion.div>
+            <div className="mt-10 flex justify-center sm:mt-12">
+              <div className="flex flex-col items-center gap-4 text-center">
+                <p className="text-sm text-[#3e4e3b]/60">
+                  See more candid moments from across school life in the full gallery.
+                </p>
+                <Link
+                  href="/gallery"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#3e4e3b] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#3e4e3b]/20 transition-all hover:-translate-y-0.5 hover:bg-[#50634c] hover:shadow-xl"
+                >
+                  View More Images
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
+            </div>
           </AnimatedSection>
         </div>
       </section>

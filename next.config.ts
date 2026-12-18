@@ -34,7 +34,6 @@ const nextConfig: NextConfig = {
       { source: "/facilities", destination: "/" },
       { source: "/admissions", destination: "/" },
       { source: "/testimonials", destination: "/" },
-      { source: "/gallery", destination: "/" },
       { source: "/about", destination: "/" },
       { source: "/contact", destination: "/" },
     ];

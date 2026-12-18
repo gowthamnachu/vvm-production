@@ -31,7 +31,7 @@ interface RevealLoaderProps {
   staggerOrder?: StaggerType;
   /** Direction/Style of the exit animation */
   movementDirection?: MovementType;
-  /** Delay (seconds) before text fades out relative to bars start */
+  /** Seconds to hold the text after it appears before fading it out */
   textFadeDelay?: number;
   className?: string;
   onComplete?: () => void;
@@ -91,25 +91,24 @@ const RevealLoader = ({
 
       const moveProps = getAnimationProperties(movementDirection);
       const staggerConfig = {
-        each: 0.1,
+        each: 0.04,
         from: getStaggerFrom(staggerOrder),
       };
 
       tl.to(".name-text span", {
         y: 0,
-        stagger: 0.05,
-        duration: 0.2,
+        stagger: 0.035,
+        duration: 0.18,
         ease: "power2.out",
-      });
-
-      tl.to(".preloader-item", {
-        delay: 1,
-        duration: 0.5,
-        stagger: staggerConfig,
-        ...moveProps,
       })
-        .to(".name-text span", { autoAlpha: 0, duration: 0.3 }, `<${textFadeDelay}`)
-        .to(preloaderRef.current, { autoAlpha: 0, duration: 0.1 }, "+=0.1");
+        .to(".name-text span", { autoAlpha: 0, duration: 0.18 }, `+=${textFadeDelay}`)
+        .to(".preloader-item", {
+          delay: 0.08,
+          duration: 0.45,
+          stagger: staggerConfig,
+          ...moveProps,
+        })
+        .to(preloaderRef.current, { autoAlpha: 0, duration: 0.1 }, "+=0.05");
     },
     { scope: preloaderRef, dependencies: [staggerOrder, movementDirection, textFadeDelay] },
   );

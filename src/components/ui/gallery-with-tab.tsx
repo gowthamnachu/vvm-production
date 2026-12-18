@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface GalleryImage {
@@ -19,10 +19,12 @@ interface GalleryTab {
 interface GalleryWithTabProps {
   data: GalleryTab[];
   className?: string;
+  initialValue?: string;
 }
 
-export function GalleryWithTab({ data, className }: GalleryWithTabProps) {
-  const [activeTab, setActiveTab] = useState(data[0]?.value || "");
+export function GalleryWithTab({ data, className, initialValue }: GalleryWithTabProps) {
+  const firstTab = data.find((tab) => tab.value === initialValue)?.value ?? data[0]?.value ?? "";
+  const [activeTab, setActiveTab] = useState(firstTab);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const activeData = data.find((d) => d.value === activeTab);
@@ -58,7 +60,7 @@ export function GalleryWithTab({ data, className }: GalleryWithTabProps) {
         ))}
       </div>
 
-      {/* Masonry Image Grid */}
+      {/* Aligned Image Grid */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeTab}
@@ -66,7 +68,7 @@ export function GalleryWithTab({ data, className }: GalleryWithTabProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -16 }}
           transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="columns-2 md:columns-3 gap-3 sm:gap-4 space-y-3 sm:space-y-4"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
           {activeData?.images.map(({ imageLink, alt, altText }, index) => (
             <motion.div
@@ -78,12 +80,12 @@ export function GalleryWithTab({ data, className }: GalleryWithTabProps) {
                 delay: index * 0.06,
                 ease: [0.25, 0.46, 0.45, 0.94]
               }}
-              className="group relative overflow-hidden rounded-xl sm:rounded-2xl shadow-md hover:shadow-2xl transition-all duration-500 break-inside-avoid"
+              className="group relative aspect-[4/3] overflow-hidden rounded-xl sm:rounded-2xl shadow-md hover:shadow-2xl transition-all duration-500"
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
               <motion.img
-                className="w-full object-cover object-center"
+                className="absolute inset-0 h-full w-full object-cover object-center"
                 src={imageLink}
                 alt={altText || alt || `Gallery image ${index + 1}`}
                 loading="lazy"

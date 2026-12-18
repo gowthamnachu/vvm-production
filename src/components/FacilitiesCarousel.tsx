@@ -206,31 +206,34 @@ export default function FacilitiesCarousel() {
         onTouchEnd={handleTouchEnd}
       >
         {/* Image layers with crossfade */}
-        {facilities.map((f, i) => (
+        <AnimatePresence initial={false}>
           <motion.div
-            key={i}
+            key={facility.image}
             className="absolute inset-0"
-            initial={false}
-            animate={{
-              opacity: i === current ? 1 : 0,
-              scale: i === current ? 1.02 : 1.08,
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 1, scale: 1.02 }}
+            exit={{
+              opacity: 0,
+              scale: 1.08,
+              transition: {
+                opacity: { duration: 0.9, ease: [0.4, 0, 0.2, 1] },
+                scale: { duration: 0.9, ease: "linear" },
+              },
             }}
             transition={{
               opacity: { duration: 0.9, ease: [0.4, 0, 0.2, 1] },
               scale: { duration: 8, ease: "linear" },
             }}
-            style={{ zIndex: i === current ? 1 : 0 }}
           >
             <Image
-              src={f.image}
-              alt={f.title}
+              src={facility.image}
+              alt={facility.title}
               fill
               className="object-cover"
               sizes="(max-width: 640px) 100vw, (max-width: 1200px) 90vw, 1200px"
-              priority={i === 0}
             />
           </motion.div>
-        ))}
+        </AnimatePresence>
 
         {/* Overlays matching theme */}
         <div className="absolute inset-0 z-[2] bg-gradient-to-t from-black/80 via-black/40 to-black/5" />
