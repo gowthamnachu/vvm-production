@@ -196,7 +196,6 @@ const SectionDivider = memo(function SectionDivider({ variant = "light" }: { var
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("home");
-  const videoRef = useRef<HTMLVideoElement>(null);
   const heroSectionRef = useRef(null);
 
   // Contact form state
@@ -357,32 +356,6 @@ export default function Home() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Ensure video keeps playing (never pause on scroll)
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    let playbackTimer: number | undefined;
-    const startPlayback = () => {
-      playbackTimer = window.setTimeout(() => {
-        video.play().catch(() => {
-          // Ignore play errors (e.g., if autoplay is blocked)
-        });
-      }, 1000);
-    };
-
-    if (document.readyState === "complete") {
-      startPlayback();
-    } else {
-      window.addEventListener("load", startPlayback, { once: true });
-    }
-
-    return () => {
-      window.removeEventListener("load", startPlayback);
-      if (playbackTimer !== undefined) window.clearTimeout(playbackTimer);
-    };
-  }, []);
-
   return (
     <>
       {/* Toast Notification */}
@@ -516,11 +489,11 @@ export default function Home() {
         {/* Video Background with Parallax */}
         <ParallaxBackground className="z-0" speed={0.2}>
           <video
-            ref={videoRef}
+            autoPlay
             muted
             loop
             playsInline
-            preload="none"
+            preload="auto"
             poster="/videos/hero-poster.jpg"
             title="Vagdevi Vidya Mandir campus and activities video — Best school in Visakhapatnam"
             className="absolute inset-0 w-full h-full object-cover"
