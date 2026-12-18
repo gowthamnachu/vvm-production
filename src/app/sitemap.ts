@@ -1,30 +1,36 @@
 import type { MetadataRoute } from "next";
+import { galleryData, galleryPreviewData } from "@/lib/gallery-data";
 
 const BASE_URL = "https://vagdevidyamandir.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const toAbsoluteUrl = (path: string) => new URL(path, BASE_URL).toString();
+  const galleryImages = Array.from(
+    new Set(galleryData.flatMap((category) => category.images.map((image) => image.imageLink)))
+  ).map(toAbsoluteUrl);
+  const homeImages = [
+    "/vvvm_logo.jpg",
+    "/videos/hero-poster.jpg",
+    "/aboutus.png",
+    "/admissionprocess.png",
+    "/children.png",
+    ...galleryPreviewData.flatMap((category) =>
+      category.images.map((image) => image.imageLink)
+    ),
+  ].map(toAbsoluteUrl);
 
   return [
-    // Primary page — canonical URL, highest priority
     {
       url: BASE_URL,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1.0,
+      images: homeImages,
     },
-    // Actual separate pages - Boosted priority for Board Results
     {
       url: `${BASE_URL}/updates`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1.0,
+      images: [toAbsoluteUrl("/vvm-results-compressed.jpg")],
     },
     {
       url: `${BASE_URL}/gallery`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.8,
+      images: galleryImages,
     },
   ];
 }

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import GalleryLanding from "@/components/GalleryLanding";
+import { galleryData } from "@/lib/gallery-data";
+
+const galleryCover = galleryData.flatMap((category) => category.images)[0];
 
 export const metadata: Metadata = {
   title: "School Photo Gallery",
@@ -15,7 +18,19 @@ export const metadata: Metadata = {
     description:
       "Candid photos of student life and activities at Vagdevi Vidya Mandir, Visakhapatnam.",
     url: "/gallery",
+    siteName: "Vagdevi Vidya Mandir",
+    locale: "en_IN",
     type: "website",
+    images: galleryCover
+      ? [{ url: galleryCover.imageLink, alt: galleryCover.altText }]
+      : [],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "School Photo Gallery | Vagdevi Vidya Mandir",
+    description:
+      "Candid photos of student life and activities at Vagdevi Vidya Mandir, Visakhapatnam.",
+    images: galleryCover ? [galleryCover.imageLink] : [],
   },
 };
 

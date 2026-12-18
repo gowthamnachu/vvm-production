@@ -9,15 +9,61 @@ import { ParallaxBackground } from "@/components/ui/parallax-background";
 import ScrollToTop from "@/components/ui/scroll-to-top";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import Link from "next/link";
-import { galleryPreviewData } from "@/lib/gallery-data";
+import { galleryData, galleryPreviewData } from "@/lib/gallery-data";
 
 // Lazy load heavy components
 const TestimonialsCard = lazy(() => import("@/components/ui/testimonials-card").then(mod => ({ default: mod.TestimonialsCard })));
 const ScrollingTestimonials = lazy(() => import("@/components/ui/scrolling-testimonials").then(mod => ({ default: mod.ScrollingTestimonials })));
 const FacilitiesCarousel = lazy(() => import("@/components/FacilitiesCarousel"));
 
+const galleryAltTextBySrc = new Map<string, string>();
+for (const category of galleryData) {
+  for (const image of category.images) {
+    galleryAltTextBySrc.set(image.imageLink, image.altText);
+  }
+}
+
+const scrollingAltTextBySrc: Record<string, string> = {
+  "/scrolling/MSP02962.JPG": "Student standing on a tree-lined school path",
+  "/scrolling/MSP02645 (1).JPG": "Students and staff gathered for a school event outdoors",
+  "/scrolling/MSP02611.JPG": "Students running across the school grounds during an outdoor activity",
+  "/scrolling/MSP02421.JPG": "Students playing basketball on the outdoor court",
+  "/scrolling/MSP02865.JPG": "Students using playground equipment on campus",
+  "/scrolling/MSP02298.JPG": "Students practicing karate drills on the school court",
+  "/scrolling/MSP02805.JPG": "Students practicing roller skating on the school grounds",
+  "/scrolling/MSP02576.JPG": "Young students taking part in an outdoor play activity with their teacher",
+  "/scrolling/MSP02224.JPG": "Students holding certificates after a school award presentation",
+  "/scrolling/MSP02461.JPG": "Students practicing roller skating on the school court",
+  "/scrolling/MSP02217.JPG": "Student receiving a certificate at a school event",
+  "/scrolling/MSP02797.JPG": "Students skating together on the school court",
+  "/scrolling/MSP02476.JPG": "Student practicing roller skating on the school court",
+  "/scrolling/MSP03077.JPG": "Students playing volleyball during a school sports activity",
+  "/scrolling/MSP02363.JPG": "Students practicing martial arts during outdoor training",
+  "/scrolling/MSP02715.JPG": "Student using a microscope during a science lab activity",
+  "/scrolling/MSP02526.JPG": "School bus parked in front of the school building",
+  "/scrolling/MSP02631.JPG": "Students seated together during an outdoor yoga session",
+  "/scrolling/MSP02686.JPG": "Students observing a biology experiment in the school lab",
+  "/scrolling/MSP02400.JPG": "Students practicing martial arts on the school grounds",
+};
+
+interface MarqueeImage {
+  src: string;
+  alt: string;
+}
+
+function createMarqueeImages(srcs: string[]): MarqueeImage[] {
+  return srcs.map((src) => {
+    const alt = scrollingAltTextBySrc[src] ?? galleryAltTextBySrc.get(src);
+    if (!alt) {
+      throw new Error(`Missing descriptive alt text for marquee image: ${src}`);
+    }
+
+    return { src, alt };
+  });
+}
+
 // Auto-scrolling marquee images - Row 1
-const marqueeImagesRow1 = [
+const marqueeImagesRow1 = createMarqueeImages([
   "/scrolling/MSP02962.JPG",
   "/scrolling/MSP02645 (1).JPG",
   "/scrolling/MSP02611.JPG",
@@ -32,10 +78,10 @@ const marqueeImagesRow1 = [
   "/scrolling/MSP02224.JPG",
   "/scrolling/MSP02461.JPG",
   "/scrolling/MSP02217.JPG",
-];
+]);
 
 // Auto-scrolling marquee images - Row 2
-const marqueeImagesRow2 = [
+const marqueeImagesRow2 = createMarqueeImages([
   "/gallery/campus-life/MSP01267.webp",
   "/scrolling/MSP02797.JPG",
   "/scrolling/MSP02476.JPG",
@@ -51,10 +97,10 @@ const marqueeImagesRow2 = [
   "/gallery/campus-life/MSP01252.webp",
   "/scrolling/MSP02686.JPG",
   "/scrolling/MSP02400.JPG",
-];
+]);
 
 // Auto-scrolling Marquee Component - CSS-only animation (no JS per-frame loop)
-const InfiniteMarquee = memo(function InfiniteMarquee({ images, direction = "left" }: { images: string[]; direction?: "left" | "right" }) {
+const InfiniteMarquee = memo(function InfiniteMarquee({ images, direction = "left" }: { images: MarqueeImage[]; direction?: "left" | "right" }) {
   const marqueeRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(marqueeRef, { amount: 0.1 });
 
@@ -65,14 +111,14 @@ const InfiniteMarquee = memo(function InfiniteMarquee({ images, direction = "lef
         style={{ width: "max-content", animationPlayState: isInView ? "running" : "paused" }}
       >
         {/* Double images for seamless infinite loop */}
-        {[...images, ...images].map((src, index) => (
+        {[...images, ...images].map(({ src, alt }, index) => (
           <div
             key={index}
             className="relative flex-shrink-0 w-48 h-32 sm:w-64 sm:h-40 lg:w-80 lg:h-48 rounded-xl overflow-hidden"
           >
             <Image
               src={src}
-              alt={`Campus image ${index + 1}`}
+              alt={alt}
               fill
               className="object-cover"
               sizes="(max-width: 640px) 192px, (max-width: 1024px) 256px, 320px"
@@ -480,11 +526,9 @@ export default function Home() {
       <section
         ref={heroSectionRef}
         id="home"
-        aria-label="Welcome to Vagdevi Vidya Mandir — Best School in Visakhapatnam"
+        aria-label="Vagdevi Vidya Mandir"
         className="relative min-h-screen w-full bg-slate-950 overflow-hidden"
       >
-        {/* SEO: Hidden keyword-rich heading for crawlers */}
-        <h1 className="sr-only">Vagdevi Vidya Mandir — Best School in Visakhapatnam with Skating, Karate, Boxing, Dance &amp; Sports | AP Govt Recognized School in Anandapuram, Vizag Since 2002</h1>
         {/* Video Background */}
         {/* Video Background with Parallax */}
         <ParallaxBackground className="z-0" speed={0.2}>
@@ -495,7 +539,7 @@ export default function Home() {
             playsInline
             preload="auto"
             poster="/videos/hero-poster.jpg"
-            title="Vagdevi Vidya Mandir campus and activities video — Best school in Visakhapatnam"
+            title="Vagdevi Vidya Mandir campus and school activities"
             className="absolute inset-0 w-full h-full object-cover"
           >
             <source src="/videos/hero.mp4" type="video/mp4" />
@@ -596,7 +640,7 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.7 }}
               >
                 <a
-                  href="/admissions"
+                  href="#admissions"
                   onClick={(e) => { e.preventDefault(); document.getElementById('admissions')?.scrollIntoView({ behavior: 'smooth' }); }}
                   className="group inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 bg-gradient-to-r from-amber-50 to-[#e9e9e9] text-[#3e4e3b] font-bold rounded-full hover:shadow-[0_0_40px_rgba(233,233,233,0.25)] active:scale-95 transition-all text-sm border border-[#e9e9e9]/20"
                 >
@@ -606,7 +650,7 @@ export default function Home() {
                   </svg>
                 </a>
                 <a
-                  href="/foreword"
+                  href="#foreword"
                   onClick={(e) => { e.preventDefault(); document.getElementById('foreword')?.scrollIntoView({ behavior: 'smooth' }); }}
                   className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-3.5 border border-amber-200/20 text-amber-50 font-medium rounded-full hover:bg-amber-100/10 hover:border-amber-200/40 active:scale-95 transition-all text-sm backdrop-blur-sm"
                 >
@@ -729,8 +773,10 @@ export default function Home() {
                       <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg border border-slate-200/60 bg-white card-lift">
                         <img
                           src="/aboutus.png"
-                          alt="Ramineni Radha Krishna - Correspondent of Vagdevi Vidya Mandir School Visakhapatnam"
+                          alt="Ramineni Radha Krishna, correspondent of Vagdevi Vidya Mandir"
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          loading="lazy"
+                          decoding="async"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent" />
                         {/* Name overlay on image bottom */}
@@ -810,20 +856,14 @@ export default function Home() {
                   </h3>
                 </div>
 
-                {/* SEO-friendly hidden content for Why Choose Us */}
-                <div className="sr-only">
-                  <h4>Why Choose Vagdevi Vidya Mandir — Key Differentiators</h4>
-                  <ul>
-                    <li><strong>25+ Years Legacy</strong> — Over two decades of trust, excellence, and proven results in holistic education since 2002. Vagdevi Vidya Mandir has shaped 5000+ alumni with strong academic foundations and moral values.</li>
-                    <li><strong>SSC Curriculum</strong> — Recognized by AP Government with a structured, state-board academic framework from Pre-Primary to Class 10. Quality education with experienced faculty of up to 24 years in teaching.</li>
-                    <li><strong>Green Campus</strong> — Lush green environment surrounded by nature with expansive playgrounds for physical and mental well-being. Located in Gambheeram village, Anandapuram, away from city pollution.</li>
-                    <li><strong>Holistic Growth</strong> — Equal focus on academics, sports, arts, and character building for well-rounded development. Facilities include skating, karate, boxing, dance, yoga, smart classrooms, science labs, and more.</li>
-                  </ul>
-                  <p>Vagdevi Vidya Mandir stands apart as the best school in Visakhapatnam by combining world-class extracurricular facilities with rigorous academics. Our green campus in Anandapuram provides a safe, nurturing environment where children develop confidence, discipline, and a love for learning. Choose VVM for a transformative educational experience in Vizag.</p>
-                </div>
-
                 <div className="flex justify-center">
-                  <img src="/whychooseus.gif" alt="Why Choose Vagdevi Vidya Mandir — 25+ years legacy, SSC curriculum, green campus, and holistic growth for students in Visakhapatnam" className="w-full max-w-4xl" />
+                  <img
+                    src="/whychooseus.gif"
+                    alt="School highlights graphic for Vagdevi Vidya Mandir"
+                    className="w-full max-w-4xl"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
               </motion.div>
             </div>
@@ -833,23 +873,6 @@ export default function Home() {
 
       {/* Features / Facilities Section */}
       <section id="features" aria-label="School Facilities — Skating, Karate, Boxing, Dance, Sports, Smart Classrooms, Labs" className="relative w-full bg-[#3e4e3b] py-20 sm:py-24 lg:py-36 overflow-hidden">
-        {/* SEO: Hidden text for facility indexing */}
-        <div className="sr-only">
-          <h2>World-Class Facilities at Vagdevi Vidya Mandir, Visakhapatnam</h2>
-          <p>Our school offers skating rink and roller skating training, karate and boxing martial arts training, classical and contemporary dance programs, expansive sports grounds for cricket, athletics and outdoor games, science laboratories, computer labs, smart classrooms with digital learning, library, yoga and meditation hall, green campus with large playgrounds, and school transport service covering Visakhapatnam, Anandapuram, Gambheeram, and surrounding areas.</p>
-          <ul>
-            <li>School with skating facility in Visakhapatnam</li>
-            <li>School with karate training in Vizag</li>
-            <li>School with boxing training near Anandapuram</li>
-            <li>School with dance classes in Visakhapatnam</li>
-            <li>School with sports ground and playground</li>
-            <li>School with smart classrooms and science labs</li>
-            <li>School with yoga and meditation in Vizag</li>
-            <li>Green campus school in Visakhapatnam</li>
-            <li>Best school with extracurricular activities Vizag</li>
-            <li>School with transport facility Anandapuram</li>
-          </ul>
-        </div>
         {/* Subtle pattern overlay */}
         <div className="absolute inset-0 opacity-[0.04]">
           <div className="absolute inset-0" style={{
@@ -907,7 +930,7 @@ export default function Home() {
                   >
                     <Image
                       src="/facilities/god.gif"
-                      alt="Divine blessings"
+                      alt="Illustration of Saraswati, associated with learning"
                       width={400}
                       height={500}
                       className="w-full h-auto object-contain drop-shadow-2xl"
@@ -973,7 +996,7 @@ export default function Home() {
                 >
                   <Image
                     src="/admissionprocess.png"
-                    alt="Admission Process - 5 Steps: Inquiry, Application, Interaction, Assessment, Confirmation"
+                    alt="Admission process infographic showing inquiry, application, interaction and assessment, and confirmation"
                     width={800}
                     height={1000}
                     className="w-full h-auto opacity-90"
@@ -989,7 +1012,7 @@ export default function Home() {
                   <div className="relative aspect-[2/3]">
                     <Image
                       src="/children.png"
-                      alt="Happy students at Vagdevi Vidya Mandir school Visakhapatnam - Admissions Open"
+                      alt="Students in graduation gowns holding their certificates"
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="(min-width: 1024px) 400px, (min-width: 768px) 380px, 100vw"
@@ -1007,7 +1030,7 @@ export default function Home() {
                       </p>
 
                       <a
-                        href="/contact"
+                        href="#contact"
                         onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
                         className="inline-flex items-center justify-center gap-2.5 w-full px-7 py-3.5 bg-gradient-to-r from-amber-50 to-[#e9e9e9] text-[#3e4e3b] font-bold rounded-xl hover:shadow-[0_0_30px_rgba(233,233,233,0.2)] active:scale-[0.97] transition-all text-sm group/btn border border-[#e9e9e9]/20"
                       >
@@ -1041,11 +1064,6 @@ export default function Home() {
 
       {/* Testimonials Section */}
       <section id="testimonials" aria-label="Teacher, Parent and Alumni Testimonials — What They Say About VVM" className="relative w-full py-24 sm:py-28 lg:py-36 overflow-hidden">
-        {/* SEO: Hidden text for teacher testimonials indexing */}
-        <div className="sr-only">
-          <h2>Teacher Testimonials at Vagdevi Vidya Mandir</h2>
-          <p>Hear from our dedicated educators at Vagdevi Vidya Mandir, Visakhapatnam with up to 24 years of teaching experience. Our experienced faculty includes Director, English teachers, Telugu teachers, Hindi teachers, Science teachers, Mathematics teachers, Pre-Primary teachers, Physical Education and Yoga instructors. Parents and alumni praise the holistic education, discipline, moral values, and academic excellence at VVM school.</p>
-        </div>
         {/* Background Image with Parallax */}
         <ParallaxBackground
           image="/testimonials_background.JPG"
@@ -1214,11 +1232,6 @@ export default function Home() {
 
       {/* Gallery Section */}
       <section id="gallery" aria-label="Photo Gallery — Dance, Karate, Boxing, Skating, Sports Activities at VVM" className="relative w-full bg-gradient-to-br from-slate-50 via-white to-[#3e4e3b]/5 py-20 sm:py-24 lg:py-36 overflow-hidden">
-        {/* SEO: Hidden text for gallery indexing */}
-        <div className="sr-only">
-          <h2>Campus Life Photo Gallery — Vagdevi Vidya Mandir Visakhapatnam</h2>
-          <p>Browse photos of dance performances, karate and boxing training sessions, roller skating, outdoor sports, athletics, and campus activities at Vagdevi Vidya Mandir school near Anandapuram, Visakhapatnam. Our students excel in extracurricular activities including martial arts, skating, dance, and sports.</p>
-        </div>
         {/* Green grid pattern */}
         <div className="absolute inset-0 opacity-[0.04]" style={{
           backgroundImage: `linear-gradient(to right, #3e4e3b 1px, transparent 1px), linear-gradient(to bottom, #3e4e3b 1px, transparent 1px)`,
@@ -1435,7 +1448,13 @@ export default function Home() {
       <section id="contact" aria-label="Contact Vagdevi Vidya Mandir — Phone, Email, WhatsApp, Campus Visit" className="relative w-full bg-[#f8fafc] py-20 sm:py-24 lg:py-36 overflow-hidden">
         {/* Background image */}
         <div className="absolute inset-0">
-          <img src="/gallery/treecontact.png" alt="" className="w-full h-full object-cover" />
+          <img
+            src="/gallery/treecontact.png"
+            alt=""
+            className="w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
           <div className="absolute inset-0 bg-[#f8fafc]/85" />
         </div>
         {/* Green grid pattern */}
@@ -1768,7 +1787,13 @@ export default function Home() {
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 transition={{ type: "spring", stiffness: 200 }}
               >
-                <img src="/vvvm_logo.jpg" alt="Vagdevi Vidya Mandir Logo" className="w-full h-full object-cover" />
+                <img
+                  src="/vvvm_logo.jpg"
+                  alt="Vagdevi Vidya Mandir logo"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
               </motion.div>
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-[#e9e9e9] tracking-tight mb-1">Vagdevi Vidya Mandir</h3>
@@ -1796,9 +1821,26 @@ export default function Home() {
             <div>
               <h4 className="text-xs font-bold tracking-[0.15em] uppercase text-[#e9e9e9]/50 mb-2">Quick Links</h4>
               <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
-                {["Home", "About", "Admissions", "Gallery", "Contact"].map((link, i) => (
-                  <a key={i} href={`/${link.toLowerCase()}`} onClick={(e) => { e.preventDefault(); document.getElementById(link.toLowerCase())?.scrollIntoView({ behavior: 'smooth' }); }} className="text-sm text-[#e9e9e9]/40 hover:text-[#e9e9e9] transition-colors text-underline-animated">
-                    {link}
+                {[
+                  { label: "Home", href: "/", sectionId: "home" },
+                  { label: "About", href: "/#about", sectionId: "about" },
+                  { label: "Admissions", href: "/#admissions", sectionId: "admissions" },
+                  { label: "Gallery", href: "/gallery", sectionId: "gallery" },
+                  { label: "Contact", href: "/#contact", sectionId: "contact" },
+                ].map(({ label, href, sectionId }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    onClick={(e) => {
+                      const section = document.getElementById(sectionId);
+                      if (section) {
+                        e.preventDefault();
+                        section.scrollIntoView({ behavior: "smooth" });
+                      }
+                    }}
+                    className="text-sm text-[#e9e9e9]/40 hover:text-[#e9e9e9] transition-colors text-underline-animated"
+                  >
+                    {label}
                   </a>
                 ))}
               </div>

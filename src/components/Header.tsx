@@ -36,15 +36,15 @@ const epilogue = localFont({
 });
 
 const navItems = [
-  { label: "Home", href: "/home", sectionId: "home" },
-  { label: "Foreword", href: "/foreword", sectionId: "foreword" },
+  { label: "Home", href: "/", sectionId: "home" },
+  { label: "Foreword", href: "/#foreword", sectionId: "foreword" },
   { label: "Updates", href: "/updates", sectionId: "updates" },
-  { label: "Facilities", href: "/features", sectionId: "features" },
-  { label: "Admissions", href: "/admissions", sectionId: "admissions" },
-  { label: "Testimonials", href: "/testimonials", sectionId: "testimonials" },
+  { label: "Facilities", href: "/#features", sectionId: "features" },
+  { label: "Admissions", href: "/#admissions", sectionId: "admissions" },
+  { label: "Testimonials", href: "/#testimonials", sectionId: "testimonials" },
   { label: "Gallery", href: "/gallery", sectionId: "gallery" },
-  { label: "About Us", href: "/about", sectionId: "about" },
-  { label: "Contact", href: "/contact", sectionId: "contact" },
+  { label: "About Us", href: "/#about", sectionId: "about" },
+  { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
 
 interface HeaderProps {

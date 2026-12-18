@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Header from "@/components/Header";
 import Image from "next/image";
+import Link from "next/link";
 import ScrollToTop from "@/components/ui/scroll-to-top";
 import { ParallaxBackground } from "@/components/ui/parallax-background";
 
@@ -55,12 +56,12 @@ export default function UpdatesClient() {
                             >
                                 View Poster
                             </a>
-                            <a 
-                                href="/contact"
+                            <Link
+                                href="/#contact"
                                 className="px-8 py-3.5 bg-transparent border border-[#3e4e3b]/20 text-[#3e4e3b] text-sm font-semibold rounded-sm hover:bg-[#3e4e3b]/5 hover:border-[#3e4e3b]/40 transition-colors duration-200 inline-block"
                             >
                                 Contact Us
-                            </a>
+                            </Link>
                         </motion.div>
                     </div>
 
@@ -113,7 +114,13 @@ export default function UpdatesClient() {
                                 whileHover={{ scale: 1.1, rotate: 5 }}
                                 transition={{ type: "spring", stiffness: 200 }}
                             >
-                                <img src="/vvvm_logo.jpg" alt="Vagdevi Vidya Mandir Logo" className="w-full h-full object-cover" />
+                                <img
+                                    src="/vvvm_logo.jpg"
+                                    alt="Vagdevi Vidya Mandir logo"
+                                    className="w-full h-full object-cover"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </motion.div>
                         </div>
                         <h3 className="text-xl sm:text-2xl font-bold text-[#e9e9e9] tracking-tight mb-1">Vagdevi Vidya Mandir</h3>
@@ -141,10 +148,16 @@ export default function UpdatesClient() {
                         <div>
                             <h4 className="text-xs font-bold tracking-[0.15em] uppercase text-[#e9e9e9]/50 mb-2">Quick Links</h4>
                             <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
-                                {["Home", "About", "Admissions", "Gallery", "Contact"].map((link, i) => (
-                                    <a key={i} href={`/${link.toLowerCase()}`} className="text-sm text-[#e9e9e9]/40 hover:text-[#e9e9e9] transition-colors text-underline-animated">
-                                        {link}
-                                    </a>
+                                {[
+                                    { label: "Home", href: "/" },
+                                    { label: "About", href: "/#about" },
+                                    { label: "Admissions", href: "/#admissions" },
+                                    { label: "Gallery", href: "/gallery" },
+                                    { label: "Contact", href: "/#contact" },
+                                ].map(({ label, href }) => (
+                                    <Link key={label} href={href} className="text-sm text-[#e9e9e9]/40 hover:text-[#e9e9e9] transition-colors text-underline-animated">
+                                        {label}
+                                    </Link>
                                 ))}
                             </div>
                         </div>

@@ -41,13 +41,13 @@ export default function NotFound() {
             Go Home
           </Link>
           <Link
-            href="/admissions"
+            href="/#admissions"
             className="px-5 py-2.5 border border-[#3e4e3b]/20 rounded-full text-sm font-medium hover:bg-[#3e4e3b]/5 transition-colors"
           >
             Admissions
           </Link>
           <Link
-            href="/contact"
+            href="/#contact"
             className="px-5 py-2.5 border border-[#3e4e3b]/20 rounded-full text-sm font-medium hover:bg-[#3e4e3b]/5 transition-colors"
           >
             Contact Us

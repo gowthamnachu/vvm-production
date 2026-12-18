@@ -15,15 +15,24 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: "Googlebot-Image",
-        allow: ["/gallery/", "/scrolling/", "/testimonials/", "/facilities/"],
+        allow: "/",
+        disallow: ["/api/"],
       },
-      // Block AI scrapers from training on content
+      {
+        userAgent: [
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "Claude-SearchBot",
+          "Claude-User",
+          "PerplexityBot",
+          "Perplexity-User",
+        ],
+        allow: "/",
+        disallow: ["/api/"],
+      },
+      // Keep model-training crawlers opted out while allowing answer-search crawlers above.
       {
         userAgent: "GPTBot",
-        disallow: ["/"],
-      },
-      {
-        userAgent: "ChatGPT-User",
         disallow: ["/"],
       },
       {
@@ -31,7 +40,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/"],
       },
       {
-        userAgent: "anthropic-ai",
+        userAgent: ["anthropic-ai", "ClaudeBot"],
         disallow: ["/"],
       },
       {

@@ -6,8 +6,7 @@ import { cn } from "@/lib/utils";
 
 interface GalleryImage {
   imageLink: string;
-  alt?: string;
-  altText?: string;
+  altText: string;
 }
 
 interface GalleryTab {
@@ -70,7 +69,7 @@ export function GalleryWithTab({ data, className, initialValue }: GalleryWithTab
           transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {activeData?.images.map(({ imageLink, alt, altText }, index) => (
+          {activeData?.images.map(({ imageLink, altText }, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -87,7 +86,7 @@ export function GalleryWithTab({ data, className, initialValue }: GalleryWithTab
               <motion.img
                 className="absolute inset-0 h-full w-full object-cover object-center"
                 src={imageLink}
-                alt={altText || alt || `Gallery image ${index + 1}`}
+                alt={altText}
                 loading="lazy"
                 animate={{
                   scale: hoveredIndex === index ? 1.08 : 1,

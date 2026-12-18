@@ -5,25 +5,14 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 
 interface MotionGalleryProps {
-  images?: { src: string; alt: string }[];
+  images: { src: string; alt: string }[];
   bend?: number;
   scrollSpeed?: number;
   scrollEase?: number;
 }
 
-const defaultImages = [
-  { src: "https://picsum.photos/seed/1/800/600", alt: "Campus View 1" },
-  { src: "https://picsum.photos/seed/2/800/600", alt: "Campus View 2" },
-  { src: "https://picsum.photos/seed/3/800/600", alt: "Campus View 3" },
-  { src: "https://picsum.photos/seed/4/800/600", alt: "Campus View 4" },
-  { src: "https://picsum.photos/seed/5/800/600", alt: "Campus View 5" },
-  { src: "https://picsum.photos/seed/6/800/600", alt: "Campus View 6" },
-  { src: "https://picsum.photos/seed/7/800/600", alt: "Campus View 7" },
-  { src: "https://picsum.photos/seed/8/800/600", alt: "Campus View 8" },
-];
-
 export default function MotionGallery({ 
-  images = defaultImages,
+  images,
   bend = 3,
   scrollSpeed = 1,
   scrollEase = 0.05

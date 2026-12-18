@@ -227,7 +227,7 @@ export default function FacilitiesCarousel() {
           >
             <Image
               src={facility.image}
-              alt={facility.title}
+              alt={`${facility.title} at Vagdevi Vidya Mandir`}
               fill
               className="object-cover"
               sizes="(max-width: 640px) 100vw, (max-width: 1200px) 90vw, 1200px"
@@ -381,7 +381,7 @@ export default function FacilitiesCarousel() {
             <div className="relative w-16 h-11 sm:w-20 sm:h-14 lg:w-24 lg:h-16">
               <Image
                 src={f.image}
-                alt={f.title}
+                alt={`${f.title} at Vagdevi Vidya Mandir`}
                 fill
                 className="object-cover"
                 sizes="96px"

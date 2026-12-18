@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 
 export const alt =
-  "Vagdevi Vidya Mandir — Best School in Visakhapatnam with Skating, Karate, Dance & Sports";
+  "Vagdevi Vidya Mandir school in Anandapuram, Visakhapatnam";
 
 export const size = {
   width: 1200,

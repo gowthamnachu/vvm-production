@@ -37,63 +37,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default: "Vagdevi Vidya Mandir | Best School in Visakhapatnam with Skating, Karate, Dance & Sports | Since 2002",
-    template: "%s | Vagdevi Vidya Mandir — Visakhapatnam",
+    default: "Vagdevi Vidya Mandir | School in Visakhapatnam",
+    template: "%s | Vagdevi Vidya Mandir",
   },
 
   description:
-    "Vagdevi Vidya Mandir (VVM) — AP Govt recognized school in Anandapuram, Visakhapatnam offering holistic education with skating, karate, boxing, dance, sports, yoga, smart classrooms & green campus. 25+ years of excellence, 5000+ alumni. Admissions open for Pre-Primary to Class 10.",
-
-  keywords: [
-    // Brand
-    "Vagdevi Vidya Mandir",
-    "VVM",
-    "VVM School",
-    "Vagdevi School",
-    // Location
-    "school in Visakhapatnam",
-    "school in Vizag",
-    "school in Anandapuram",
-    "school in Gambheeram",
-    "school near Boyapalem",
-    "best school Visakhapatnam",
-    "top school Vizag",
-    "schools near Anandapuram Vizag",
-    "Visakhapatnam schools",
-    // Facilities (what users search for)
-    "school with skating",
-    "school with skating in Visakhapatnam",
-    "skating school Vizag",
-    "school with karate",
-    "school with karate training Visakhapatnam",
-    "school with boxing training",
-    "school with dance classes",
-    "school with sports ground Vizag",
-    "school with yoga",
-    "school with green campus",
-    "school with playground Visakhapatnam",
-    "school with smart classrooms",
-    "school with science lab Vizag",
-    // Education
-    "SSC school Visakhapatnam",
-    "AP government recognized school",
-    "CBSE alternative Vizag",
-    "English medium school Visakhapatnam",
-    "pre-primary school Vizag",
-    "primary school Anandapuram",
-    "high school Visakhapatnam",
-    "best education Vizag",
-    "holistic education school",
-    // Admissions
-    "school admissions Visakhapatnam 2026",
-    "school admissions open Vizag",
-    "admission in school near me",
-    // Activities
-    "extracurricular activities school Vizag",
-    "sports school Visakhapatnam",
-    "martial arts school Vizag",
-    "dance school for kids Visakhapatnam",
-  ],
+    "AP Government-recognized school in Anandapuram, Visakhapatnam, offering Pre-Primary to Class 10 education with skating, karate, boxing, dance, sports, and yoga.",
 
   authors: [{ name: "Vagdevi Vidya Mandir" }],
   creator: "Vagdevi Vidya Mandir",
@@ -116,33 +65,30 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: BASE_URL,
     siteName: "Vagdevi Vidya Mandir",
-    title: "Vagdevi Vidya Mandir — Best School in Visakhapatnam",
+    title: "Vagdevi Vidya Mandir | School in Visakhapatnam",
     description:
-      "AP Govt recognized school in Visakhapatnam with skating, karate, boxing, dance, sports, yoga, smart classrooms & green campus. 25+ years of excellence.",
+      "AP Government-recognized school in Anandapuram, Visakhapatnam, offering Pre-Primary to Class 10 education with skating, karate, boxing, dance, sports, and yoga.",
     images: [
       {
-        url: "/vvvm_logo.jpg",
+        url: "/opengraph-image",
         width: 1200,
-        height: 1200,
-        alt: "Vagdevi Vidya Mandir Logo",
+        height: 630,
+        alt: "Vagdevi Vidya Mandir school in Anandapuram, Visakhapatnam",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Vagdevi Vidya Mandir — Visakhapatnam",
+    title: "Vagdevi Vidya Mandir | School in Visakhapatnam",
     description:
-      "AP Govt recognized school with skating, karate, boxing, dance, sports & green campus. 25+ years of excellence.",
-    images: ["/vvvm_logo.jpg"],
+      "AP Government-recognized school in Anandapuram, Visakhapatnam, offering Pre-Primary to Class 10 education with skating, karate, boxing, dance, sports, and yoga.",
+    images: ["/opengraph-image"],
     creator: "@vagdevividya",
   },
 
   alternates: {
-    languages: {
-      "en-IN": "/",
-      "te-IN": "/",
-    },
+    canonical: "/",
   },
 
   icons: {
@@ -154,24 +100,6 @@ export const metadata: Metadata = {
   },
 
   category: "Education",
-
-  verification: {
-    // Add your verification codes here when available
-    // google: "your-google-verification-code",
-    // yandex: "your-yandex-verification-code",
-  },
-
-  other: {
-    "geo.region": "IN-AP",
-    "geo.placename": "Visakhapatnam",
-    "geo.position": "17.8167;83.2833",
-    ICBM: "17.8167, 83.2833",
-    "revisit-after": "7 days",
-    "classification": "Education",
-    "rating": "General",
-    "distribution": "Global",
-    "language": "English, Telugu",
-  },
 };
 
 export default function RootLayout({

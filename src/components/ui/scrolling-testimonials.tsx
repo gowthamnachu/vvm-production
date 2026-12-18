@@ -36,7 +36,13 @@ function TestimonialCard({ item, index }: { item: ScrollingTestimonial; index: n
           )}
         >
           {item.image ? (
-            <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+            <img
+              src={item.image}
+              alt={`Portrait of ${item.name}, ${item.role}`}
+              className="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-[#3e4e3b] to-[#5a6d57] flex items-center justify-center">
               <span className="text-[#e9e9e9] text-lg font-bold">

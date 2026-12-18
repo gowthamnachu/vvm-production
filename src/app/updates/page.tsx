@@ -2,25 +2,16 @@ import type { Metadata } from "next";
 import UpdatesClient from "./UpdatesClient";
 
 export const metadata: Metadata = {
-    title: "Vagdevi Vidya Mandir 10th Class Results 2026 | AP 10th Class Result",
-    description: "Check the outstanding Vagdevi Vidya Mandir 10th class results 2026. Celebrating our AP 10th class result 2026 with a 100% pass rate, 4 students scoring 570+ out of 600, and top marks of 100 in multiple subjects.",
-    keywords: [
-        "ap 10th class result 2026", 
-        "vvm 10th class results", 
-        "vagdevi vidya mandir 10th class results 2026", 
-        "vagdevi vidya mandir results", 
-        "ap board 10th results 2026", 
-        "10th class results Visakhapatnam", 
-        "top school in Visakhapatnam 10th results", 
-        "100% pass rate ap 10th class",
-        "vvm school updates"
-    ],
+    title: "10th Class Results 2026",
+    description:
+        "Vagdevi Vidya Mandir recorded a 100% pass rate in the 2026 Class 10 results, with four students scoring 570+ out of 600 and perfect subject scores.",
     alternates: {
         canonical: "https://vagdevidyamandir.com/updates",
     },
     openGraph: {
-        title: "Vagdevi Vidya Mandir 10th Class Results 2026",
-        description: "Explore the historic AP 10th class result 2026 for Vagdevi Vidya Mandir. 4 students scored 570+ (out of 600) and multiple subjects reached perfect 100s. View our proud achievers!",
+        title: "10th Class Results 2026 | Vagdevi Vidya Mandir",
+        description:
+            "Vagdevi Vidya Mandir recorded a 100% pass rate in the 2026 Class 10 results, with four students scoring 570+ out of 600 and perfect subject scores.",
         url: "https://vagdevidyamandir.com/updates",
         siteName: "Vagdevi Vidya Mandir",
         images: [
@@ -36,8 +27,9 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "Vagdevi Vidya Mandir 10th Class Results 2026",
-        description: "Check our AP 10th class result 2026: 4 students with 570+ (out of 600) and perfect 100s in 1st Lang, Maths & Social!",
+        title: "10th Class Results 2026 | Vagdevi Vidya Mandir",
+        description:
+            "Vagdevi Vidya Mandir recorded a 100% pass rate in the 2026 Class 10 results, with four students scoring 570+ out of 600 and perfect subject scores.",
         images: ["/vvm-results-compressed.jpg"],
     },
 };
